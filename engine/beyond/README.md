@@ -21,8 +21,11 @@ Never commit the body files, and never push to Beyond-Engine.
 ## The look
 It matches the drawn cast sheets in `casts/`: a big, nearly round head about as wide as the chest, flat skin, pink cheeks, the nose and mouth drawn as lines, hair as one mass with strokes on it, and a thick dark line round the whole person.
 - `style.ball`, `square`, `jaw`, `round`: head size, how boxy, how narrow the jaw, how completely the skull is wrapped onto the ball. Vary these per person so faces differ.
-- `wear.hair`: `edge` is the hairline, `thick` the volume, `curls` the scalloped edge with drawn curls (0 for a smooth cap), `light` the stroke colour.
+- `style.mouth`: how far (metres) the whole mouth slides down from the nose. .02 suits this head. Without it the skin between nose and mouth folds, which crowds the mouth and cuts the cheeks.
+- `wear.hair`: `edge` is the hairline as [degrees round from the nose, height]. Keep it close around the ear. The hair rounds up fast at the front and thins out slowly behind the ear and at the nape. `thick` the volume, `curls` the scalloped edge with drawn curls (0 for a smooth cap), `light` the stroke colour.
 - `lips` only when they should show. Leave it out for a plain drawn mouth.
+- Lines: the outline shell sits slightly behind the face (`back`) and bare head skin is marked `quiet`, so creases never draw stray marks. The ear keeps its own outline.
+- Always check a new character on `projects/rig-sheet` frames 24-31, which turn the head all the way round. One three-quarter view hides faults.
 - Real nose, lip and socket shading makes a face look realistic. Keep it off (`flat: 1`).
 
 ## Making a character
@@ -39,4 +42,4 @@ It matches the drawn cast sheets in `casts/`: a big, nearly round head about as 
 ## Sound
 - `projects/rig-test/mix.py` is the pattern: the voice keeps its timing, effects are placed by frame number and land where nobody is speaking, and the level is measured after AAC (about -9.7 LUFS, true peak at most -1.3 dBTP).
 - Effects and the listening check come from earshot (https://github.com/Leonxlnx/earshot). Install it outside this repo. `earshot make` creates a sound, `earshot timeline film.mp4 --cues cues.json` reports what is heard and whether it lands with the picture.
-- If the catalogue has no close match (a stool creak, for example), leave the sound out. A door creak on a stool sounds wrong.
+- If the catalogue has no close match, make a few takes with ElevenLabs sound effects (`eleven_text_to_sound_v3`, 8 credits for about 1.5 s), cut out single hits and keep the ones `earshot rank` scores best. If nothing fits, leave the sound out. A door creak on a stool sounds wrong.

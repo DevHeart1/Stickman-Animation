@@ -4,8 +4,11 @@ Effects come from earshot (github.com/leonxlnx/earshot):
   earshot make "six variations of a single footstep of a leather shoe on a wooden floor" -o sfx/step.wav
   earshot make --sound thump/soft --n 2 -o sfx/sit.wav
   earshot make --sound cloth/rustle --n 2 -o sfx/rustle2.wav
+Knee pats come from ElevenLabs (eleven_text_to_sound_v3, 8 credits a take); the best hit was cut from each:
+  knee_1  "Foley: seated person pats their own knees twice with both palms, jeans fabric, natural recording" (influence 0.5)
+  knee_2  "Hand patting clothed leg, short dull soft pats, realistic" (influence 0.4)
 """
-import sys, json, subprocess, numpy as np, soundfile as sf
+import os, sys, json, subprocess, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfiltfilt, resample_poly
 SR=48000; N=int(350/30*SR); S,out,cues=sys.argv[1:4]
 def load(p):
@@ -23,9 +26,9 @@ def put(name,frame,db,pan=0.,cut=None,label=None,low=None):
 # lows are cut so they read as shoes, not thuds; a rug is quieter, not muffled (heavy muffling sounds like a heartbeat)
 for i in range(6): put(f'step_{[2,1,3,5,2,6][i]}.wav',i*14+10.6,[-18,-17,-21,-22,-23,-25][i],pan=[-.6,-.45,-.3,-.15,-.05,0][i],low=130,cut=None if i<2 else 5000,label=f'step {i+1}')
 put('rustle2_2.wav',226,-22,label='cloth as he bends'); put('sit_1.wav',241,-14,label='sits')
-# a knee pat: soft thump plus a short brush of cloth
-t,c=load(S+'sfx/sit_1.wav'),load(S+'sfx/rustle2_2.wav'); c=c[int(np.argmax(np.abs(c)))-960:][:int(.16*SR)]; c=c*np.linspace(1,0,len(c))**1.5; knee=np.zeros(max(len(t),len(c))); knee[:len(t)]+=t/np.abs(t).max(); knee[:len(c)]+=.6*c/np.abs(c).max()
-for f in (250,262): put(knee,f,-18,label='knee pat')
+# knee pats: two different takes, kept in sfx/ beside this file
+here=os.path.dirname(os.path.abspath(__file__))+'/sfx/'
+for n,f in ((1,250),(2,262)): put(load(here+f'knee_{n}.wav'),f,-16,label='knee pat')
 # the toe comes down every 13 frames while he taps
 for k in range(1,8): put(f'step_{[2,5,3][k%3]}.wav',256.5+13*k,-27,low=180,cut=3500,pan=-.1,label='foot tap')
 v,r=sf.read(S+'vo.wav',always_2d=True); v=v.mean(1)[:N]; v=np.pad(v,(0,N-len(v))); sf.write(S+'v_raw.wav',v,SR,subtype='FLOAT'); sf.write(S+'fx.wav',fx,SR,subtype='FLOAT')
