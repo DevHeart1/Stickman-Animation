@@ -92,6 +92,15 @@ put('jog', 73.0, -9, .15, dur=3.85, fade=.4, label='ride home bells'); put('glid
 fx = carve(fx, .4) + carve(bed, .62) * dB(-3.5 * duck)[:, None]
 
 # ---------------- master: -9.7 LUFS, true peak under -1.3 dBTP after AAC
+# critique's three notes: a low hit under the big moments, wider stereo, softer bells
+def sub(at, under, dur=.9, f0=92, f1=38):
+    n = int(dur * SR); k = np.arange(n) / SR; x = np.sin(2 * np.pi * np.cumsum(f1 + (f0 - f1) * np.exp(-k * 9)) / SR) * np.exp(-k * 4.2); x[:300] *= np.linspace(0, 1, 300); x *= dB(VL + under - level(x[:n // 3])); i = int(at * SR); x = x[:N - i]; fx[i:i + len(x)] += x[:, None]
+for at, under in ((4.47, -5), (18.10, -6), (32.74, -7), (61.93, -2.5), (73.0, -7), (76.10, -5)): sub(at, under)
+def wide(x, k, late=.011):
+    m, sd = x.mean(1), (x[:, 0] - x[:, 1]) / 2; low = filt(m, 300, 'high'); d = int(late * SR); echo = np.concatenate([np.zeros(d), low[:-d]])
+    sd = sd * k + .22 * echo; return np.stack([m + sd, m - sd], 1)
+def soften(x, cut=.42): return x - cut * filt(x, 4500, 'high')
+music = soften(wide(music, 1.8)); fx = soften(wide(fx, 1.4, .007))
 mix = np.stack([v, v], 1) + music + fx
 for n, x in (('m', music), ('fx', fx), ('pre', mix)): sf.write(W + n + '.wav', x, SR, subtype='FLOAT')
 def run(lift, ceil):

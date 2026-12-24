@@ -104,3 +104,6 @@ The old workspace was wiped on 23 Dec, including the engine. engine-reference/ h
 - Don't promise delivery until the file is checked and sent.
 - Never route around a blocked website.
 - audio/voiceovers/Jingle-Bells.mp3 is the raw take: the 'Mission Control held its breath' line is very quiet (it used [whispers]). Lift it about 9 dB or regenerate that line.
+- When the story is about a real song, the score must be that song. ElevenLabs music did not reproduce the melody (checked with engine/tools/melody.py); write the notes with engine/tools/band.py instead. The music model id is music_v2_5.
+- Music must be clearly heard: about 10 dB under the voice while speaking and 2 dB under in pauses, with 1-4 kHz carved while words are spoken (projects/jingle-bells/mix.py).
+- A walking animal: planted feet and ground must move at exactly the same speed, opposite to the way it faces.
