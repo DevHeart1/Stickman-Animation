@@ -35,3 +35,8 @@ It matches the drawn cast sheets in `casts/`: a big, nearly round head about as 
 - `footL` / `footR`: a spot on the floor. The leg solves itself; the hips drop before a leg would stretch.
 - `Lknee` / `Rknee` = 1 rests a hand on the knee.
 - `smile`, `brow`, `browA`, `lid`, `lidL`, `lidR`, `look` for the face. Talking comes from the voice timing.
+
+## Sound
+- `projects/rig-test/mix.py` is the pattern: the voice keeps its timing, effects are placed by frame number and land where nobody is speaking, and the level is measured after AAC (about -9.7 LUFS, true peak at most -1.3 dBTP).
+- Effects and the listening check come from earshot (https://github.com/Leonxlnx/earshot). Install it outside this repo. `earshot make` creates a sound, `earshot timeline film.mp4 --cues cues.json` reports what is heard and whether it lands with the picture.
+- If the catalogue has no close match (a stool creak, for example), leave the sound out. A door creak on a stool sounds wrong.
