@@ -13,10 +13,17 @@ Never commit the body files, and never push to Beyond-Engine.
 | File | What it does |
 |---|---|
 | `human.js` | `new Human(await loadModel(), SPEC)`: cartoon proportions, painted face, clothes, hair, posing. `walk()` for planted steps. `HAND` for hand shapes |
-| `mouth.js` | Solved smile and frown |
 | `../tools/rigcheck.mjs` | Measures foot slide, bone stretch, shoes sinking. Run it on every new walk |
-| `/projects/rig-test` | The test clip, with the skeleton in a corner |
+| `../tools/framecheck.mjs` | Measures how close hands, head and feet come to the edge of the picture |
+| `/projects/rig-test` | The test clip, with the skeleton in a corner. Its `poseAt` shows how to layer small business (waving, knee pats, a tapping foot, bouncing) over the keyed poses, so nobody ever sits still |
 | `/projects/rig-sheet` | Close-up sheet: 12 faces, 8 hands, 4 body views. Look at this before animating anyone |
+
+## The look
+It matches the drawn cast sheets in `casts/`: a big, nearly round head about as wide as the chest, flat skin, pink cheeks, the nose and mouth drawn as lines, hair as one mass with strokes on it, and a thick dark line round the whole person.
+- `style.ball`, `square`, `jaw`, `round`: head size, how boxy, how narrow the jaw, how completely the skull is wrapped onto the ball. Vary these per person so faces differ.
+- `wear.hair`: `edge` is the hairline, `thick` the volume, `curls` the scalloped edge with drawn curls (0 for a smooth cap), `light` the stroke colour.
+- `lips` only when they should show. Leave it out for a plain drawn mouth.
+- Real nose, lip and socket shading makes a face look realistic. Keep it off (`flat: 1`).
 
 ## Making a character
 `SPEC` in `projects/rig-test/story.js` is the example. `id` sets the body, `style` the cartoon proportions, `wear` the clothes and hair.
