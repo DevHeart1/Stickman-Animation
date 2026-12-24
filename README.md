@@ -1,6 +1,6 @@
-# Somewhere, Someone Stories
+# Animated Stories by Peace Obasi
 
-Animated cartoon history Shorts by Osita Miles. YouTube Shorts, TikTok and Instagram Reels: @SomewhereSomeoneStories.
+Animated cartoon history Shorts. YouTube Shorts, TikTok and Instagram Reels: @SomewhereSomeoneStories.
 
 **Start here: [HANDOVER.md](HANDOVER.md)**
 
@@ -14,4 +14,4 @@ Animated cartoon history Shorts by Osita Miles. YouTube Shorts, TikTok and Insta
 | `engine-reference/` | Base animation skill (the final engine has to be rebuilt) |
 
 ## Archive
-`archive/twelve-minutes-ahead-branch/` is the earlier stickman work: research and the "Twelve Minutes Ahead" film with its own animation code. It is not part of Somewhere, Someone Stories.
+`archive/twelve-minutes-ahead-branch/` is the earlier stickman work: research and the "Twelve Minutes Ahead" film with its own animation code. It is not part of Animated Stories by Peace Obasi.

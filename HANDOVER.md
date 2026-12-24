@@ -1,5 +1,5 @@
-# Somewhere, Someone Stories: production handover
-Written 24 Dec 2026. Owner: Osita Miles. Channel: @SomewhereSomeoneStories (YouTube Shorts, TikTok, Instagram Reels).
+# Animated Stories by Peace Obasi: production handover
+Written 24 Dec 2026. Owner: Peace Obasi. Channel handle: @SomewhereSomeoneStories (YouTube Shorts, TikTok, Instagram Reels).
 
 ## 0. Paste this into the new account
 > Read HANDOVER.md in the DevHeart1/Stickman-Animation repo (or the zip I attached), follow it as my standing instructions, and save the "Standing rules" to memory. Then build the Christmas Trees and Xmas videos.
