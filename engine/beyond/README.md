@@ -1,0 +1,30 @@
+# Character rig (Beyond-Engine)
+
+New characters stand on the body and skeleton from [Beyond-Engine](https://github.com/mylife-as-miles/Beyond-Engine): Google's free GNM Body (Apache 2.0), 64 control joints with full fingers, 24 twist helpers, 383 face controls. Nothing from that repo or the body files is stored here.
+
+## Set up a fresh workspace
+1. Attach the Beyond-Engine repo to the session (read only) and have it at `../beyond-engine`, next to this repo. Built and tested against commit `d759aa4`.
+2. In that folder: `npm ci --ignore-scripts`, then `node scripts/gnm/prepare-body.mjs ../google-gnm-v4 --download` (about 150 MB, checked by its own script).
+3. Other places work too: set `BEYOND_ENGINE_DIR` and `BEYOND_ENGINE_GNM_BODY_DIR` (the `assets` folder).
+
+Never commit the body files, and never push to Beyond-Engine.
+
+## Files
+| File | What it does |
+|---|---|
+| `human.js` | `new Human(await loadModel(), SPEC)`: cartoon proportions, painted face, clothes, hair, posing. `walk()` for planted steps. `HAND` for hand shapes |
+| `mouth.js` | Solved smile and frown |
+| `../tools/rigcheck.mjs` | Measures foot slide, bone stretch, shoes sinking. Run it on every new walk |
+| `/projects/rig-test` | The test clip, with the skeleton in a corner |
+| `/projects/rig-sheet` | Close-up sheet: 12 faces, 8 hands, 4 body views. Look at this before animating anyone |
+
+## Making a character
+`SPEC` in `projects/rig-test/story.js` is the example. `id` sets the body, `style` the cartoon proportions, `wear` the clothes and hair.
+- Man: `body_001` about -2, `body_004` about -1, shoulders `skel_*_arm` +.14. Positive `body_001` gives a bust and wider hips. `body_000` adds weight.
+- Clothes are cut from the body's own surface, so they bend with it. A new garment is a cut line and a thickness (`wear.jumper` is the pattern).
+
+## Posing
+- `La` / `Ra`: where the hand goes, measured from the shoulder (out, up, forward). `palm`, `dir`, `pole`: which way the palm, fingers and elbow point.
+- `footL` / `footR`: a spot on the floor. The leg solves itself; the hips drop before a leg would stretch.
+- `Lknee` / `Rknee` = 1 rests a hand on the knee.
+- `smile`, `brow`, `browA`, `lid`, `lidL`, `lidR`, `look` for the face. Talking comes from the voice timing.
